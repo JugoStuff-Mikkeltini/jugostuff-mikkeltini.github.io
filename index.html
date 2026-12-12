@@ -96,6 +96,11 @@
     border: 1px solid rgba(79,156,255,0.3);
   }
   .card .links a { font-size: 14px; font-weight: 600; margin-right: 16px; }
+  pre.code {
+    background: #0b0f14; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; margin-bottom: 14px; overflow-x: auto; tab-size: 2;
+    font: 12px/1.5 Consolas, "Cascadia Code", monospace; color: #c9d1d9;
+  }
 
   /* Skills */
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
@@ -147,7 +152,7 @@ const CONFIG = {
   name: "JugoStuff",                      // your alias / username
   role: "Roblox Scripter",
   available: true,                        // shows the "Open for commissions" badge
-  tagline: "I build complete, secure multiplayer game systems in Luau: matchmaking, player data, progression, monetization and polished UI. I've built a full game from the ground up.",
+  tagline: "I build complete, secure multiplayer game systems in Luau: tables and matches, player data, quests, reactions and lucky wheels. I've built a full multiplayer game.",
   experienceYears: "2–3",
 
   stats: [
@@ -161,55 +166,64 @@ const CONFIG = {
   // or leave "" to show a placeholder. image: optional screenshot/GIF path instead of video.
   projects: [
     {
-      title: "Multiplayer Match System",
-      description: "Server-run matches with a state machine (waiting → playing → results), many matches running at once, team modes, and bots that fill empty seats so players never wait.",
-      tags: ["State Machine", "Match Registry", "Bots"],
-      video: "",
+      title: "Lucky Wheel & Cosmetics Shop",
+      description: "Lucky wheel with weighted odds, a lucky meter and server-rolled prizes, plus a cosmetics shop with chairs, frames, animations and titles. I made both the UI and the scripting.",
+      tags: ["UI Design", "Weighted Odds", "Cosmetics"],
+      video: "videos/wheel-cosmetics.mp4",
+      image: "",
+      github: "",
+      demo: "",
+    },
+    {
+      title: "Reactions System",
+      description: "Players pick a reaction from a picker and it pops up above their head for everyone nearby. The server enforces the cooldown and checks game-pass reactions.",
+      tags: ["RemoteEvents", "Cooldowns", "Game Pass Checks"],
+      video: "videos/reactions.mp4",
+      image: "",
+      github: "",
+      demo: "",
+    },
+    {
+      title: "Table & Match System",
+      description: "Players walk up to a table and sit with a prompt. The server checks the seat, puts the table into a waiting state and offers Play vs AI. A bot fills the empty seat and the match starts with a cutscene.",
+      tags: ["Server Validation", "State Machine", "AI Opponent"],
+      video: "videos/table-vs-ai.mp4",
+      image: "",
+      github: "",
+      demo: "",
+    },
+    {
+      title: "Quest System",
+      description: "Daily quests with progress tracking, claimable rewards and a daily reset timer. Progress is tracked on the server and saved with the player's data.",
+      tags: ["Daily Reset", "Progress Tracking", "Rewards"],
+      video: "videos/quests.mp4",
       image: "",
       github: "",
       demo: "",
     },
     {
       title: "Player Data & Progression",
-      description: "Session-locked saving with ProfileStore, plus XP, levels, ranks and win streaks. Progression math is covered by unit tests.",
-      tags: ["ProfileStore", "Ranks & XP", "Unit Tests"],
-      video: "",
-      image: "",
-      github: "",
-      demo: "",
-    },
-    {
-      title: "Server-Side Security",
-      description: "Every request from the client goes through a validator on the server, so exploiters can't fake actions, scores or purchases.",
-      tags: ["Server Authority", "Request Validation", "Anti-Exploit"],
-      video: "",
-      image: "",
-      github: "",
-      demo: "",
-    },
-    {
-      title: "Monetization & Cosmetics",
-      description: "Game passes, developer products and bundles, plus a cosmetics catalog with rarity tiers, a prize wheel, exclusive entrances and win effects.",
-      tags: ["MarketplaceService", "Cosmetics", "Rarity Tiers"],
-      video: "videos/shop-wheel.mp4",
-      image: "",
-      github: "",
-      demo: "",
-    },
-    {
-      title: "Retention Systems",
-      description: "Daily rewards, quests, a collection index, global leaderboards and friend boosts that keep players coming back.",
-      tags: ["Daily Rewards", "Quests", "Leaderboards"],
-      video: "videos/quests-rewards.mp4",
-      image: "",
-      github: "",
-      demo: "",
-    },
-    {
-      title: "Full UI, HUD & Admin Panel",
-      description: "Main menu, locker, shop and settings panels, toasts and tutorial, with phone and controller support. Includes a custom admin panel for live moderation.",
-      tags: ["UI", "Mobile & Controller", "Admin Tools"],
-      video: "videos/admin-panel.mp4",
+      description: "ProfileStore-based saving with session locking, autosave every 60 s and a save on shutdown. Every change goes through one Update function. Demo: cash changes, then the player rejoins and the data loads back.",
+      tags: ["ProfileStore", "Session Locking", "Autosave"],
+      video: "videos/data-save.mp4",
+      code: `-- The ONLY way to change a profile. Returns true if the change was committed.
+function ProfileService.Update(player: Player, mutator): boolean
+	local entry = entries[player]
+	if not entry or entry.Releasing then
+		return false
+	end
+	local copy = ProfileStore.DeepCopy(entry.Data)
+	local ok, err = pcall(mutator, copy)
+	if not ok then
+		warn("[ProfileService] Update rejected: " .. tostring(err))
+		return false
+	end
+	sanitize(copy)
+	entry.Data = copy
+	entry.Dirty = true
+	changedEvent:Fire(player, copy)
+	return true
+end`,
       image: "",
       github: "",
       demo: "",
@@ -218,13 +232,13 @@ const CONFIG = {
 
   skills: [
     { title: "Languages & Tools", items: ["Luau", "Roblox Studio (5 years)", "Git & GitHub"] },
-    { title: "Game Systems", items: ["Multiplayer matches & bots", "ProfileStore player data", "Progression, ranks & streaks", "Quests, daily rewards, leaderboards"] },
-    { title: "Architecture", items: ["Modular service-based code", "Client–server networking", "Shared config modules", "Unit tests for core logic"] },
-    { title: "Security & Polish", items: ["Server-side request validation", "Secure purchases & rewards", "Mobile & controller support"] },
+    { title: "Game Systems", items: ["Tables, matches & AI opponents", "ProfileStore player data", "Quests & progression", "Reactions & lucky wheel"] },
+    { title: "Architecture", items: ["Modular service-based code", "Client–server networking", "Shared config modules"] },
+    { title: "Security & UI", items: ["Server-side request validation", "Secure purchases & rewards", "Wheel & cosmetics shop UI"] },
   ],
 
   games: [
-    { name: "Unreleased Multiplayer Anime Game", visits: "Releasing soon", role: "Built the full game: matches, data, progression, monetization, UI and admin tools. Details kept private until launch.", link: "" },
+    { name: "Unreleased Multiplayer Anime Game", visits: "Releasing soon", role: "Scripted the tables and matches, player data, quests, reactions and the lucky wheel. Made the wheel and cosmetics shop UI. Details kept private until launch.", link: "" },
   ],
 
   rates: [
@@ -271,7 +285,7 @@ const CONFIG = {
 <section id="work">
   <div class="wrap">
     <h2>Featured Systems</h2>
-    <p class="sub">Systems from a complete multiplayer game I built. Recorded in-game; more demos coming soon.</p>
+    <p class="sub">Systems from a complete multiplayer game I built, recorded in-game.</p>
     <div class="projects" id="projects"></div>
   </div>
 </section>
@@ -340,6 +354,7 @@ const CONFIG = {
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.description)}</p>
         <div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+        ${p.code ? `<pre class="code"><code>${esc(p.code)}</code></pre>` : ""}
         <div class="links">${links}</div>
       </div>
     </div>`;
