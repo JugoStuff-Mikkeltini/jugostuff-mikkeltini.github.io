@@ -144,85 +144,100 @@
      ===================================================================== -->
 <script>
 const CONFIG = {
-  name: "YourName",                       // your alias / username
+  name: "JugoStuff",                      // your alias / username
   role: "Roblox Scripter",
   available: true,                        // shows the "Open for commissions" badge
-  tagline: "I build secure, scalable game systems in Luau: data saving, combat, inventories and full game loops.",
-  experienceYears: "3+",
+  tagline: "I build complete, secure multiplayer game systems in Luau: matchmaking, player data, progression, monetization and polished UI. I've built a full game from the ground up.",
+  experienceYears: "2–3",
 
   stats: [
-    { value: "3+",    label: "Years scripting" },
-    { value: "25+",   label: "Systems delivered" },
-    { value: "1M+",   label: "Visits on games I've worked on" },
-    { value: "15+",   label: "Happy clients" },
+    { value: "2–3 yrs", label: "Scripting in Luau" },
+    { value: "5 yrs",   label: "Building in Roblox Studio" },
+    { value: "1",       label: "Complete multiplayer game built" },
+    { value: "30+",     label: "Server modules in that game" },
   ],
 
   // Your best 3–6 systems. video: a YouTube EMBED link (https://www.youtube.com/embed/VIDEO_ID)
   // or leave "" to show a placeholder. image: optional screenshot/GIF path instead of video.
   projects: [
     {
-      title: "DataStore Save System",
-      description: "Session-locked player data with auto-saving, retries, data versioning and migration. No data loss on server shutdown.",
-      tags: ["DataStoreService", "Session Locking", "--!strict"],
+      title: "Multiplayer Match System",
+      description: "Server-run matches with a state machine (waiting → playing → results), many matches running at once, team modes, and bots that fill empty seats so players never wait.",
+      tags: ["State Machine", "Match Registry", "Bots"],
       video: "",
       image: "",
-      github: "https://github.com/YOUR-USERNAME/save-system",
+      github: "",
       demo: "",
     },
     {
-      title: "Combat System",
-      description: "Melee combat with combos, blocking and server-side hit validation so exploiters can't fake hits.",
-      tags: ["Server Authority", "Raycasting", "Hitboxes"],
+      title: "Player Data & Progression",
+      description: "Session-locked saving with ProfileStore, plus XP, levels, ranks and win streaks. Progression math is covered by unit tests.",
+      tags: ["ProfileStore", "Ranks & XP", "Unit Tests"],
       video: "",
       image: "",
-      github: "https://github.com/YOUR-USERNAME/combat-system",
+      github: "",
       demo: "",
     },
     {
-      title: "Inventory & Shop",
-      description: "Grid inventory with stacking, equipping and a secure shop that validates every purchase on the server.",
-      tags: ["OOP Modules", "RemoteEvents", "UI"],
+      title: "Server-Side Security",
+      description: "Every request from the client goes through a validator on the server, so exploiters can't fake actions, scores or purchases.",
+      tags: ["Server Authority", "Request Validation", "Anti-Exploit"],
       video: "",
       image: "",
-      github: "https://github.com/YOUR-USERNAME/inventory",
+      github: "",
       demo: "",
     },
     {
-      title: "Round-Based Game Loop",
-      description: "Lobby → intermission → map vote → round → results, with clean state handling and team balancing.",
-      tags: ["State Machine", "ModuleScripts"],
+      title: "Monetization & Cosmetics",
+      description: "Game passes, developer products and bundles, plus a cosmetics catalog with rarity tiers, a prize wheel, exclusive entrances and win effects.",
+      tags: ["MarketplaceService", "Cosmetics", "Rarity Tiers"],
       video: "",
       image: "",
-      github: "https://github.com/YOUR-USERNAME/round-system",
+      github: "",
+      demo: "",
+    },
+    {
+      title: "Retention Systems",
+      description: "Daily rewards, quests, a collection index, global leaderboards and friend boosts that keep players coming back.",
+      tags: ["Daily Rewards", "Quests", "Leaderboards"],
+      video: "",
+      image: "",
+      github: "",
+      demo: "",
+    },
+    {
+      title: "Full UI, HUD & Admin Panel",
+      description: "Main menu, locker, shop and settings panels, toasts and tutorial, with phone and controller support. Includes a custom admin panel for live moderation.",
+      tags: ["UI", "Mobile & Controller", "Admin Tools"],
+      video: "",
+      image: "",
+      github: "",
       demo: "",
     },
   ],
 
   skills: [
-    { title: "Languages & Tools", items: ["Luau (typed / --!strict)", "Rojo + VS Code", "Git & GitHub"] },
-    { title: "Systems", items: ["DataStores & ProfileStore", "Combat & hit detection", "Inventories, shops, trading", "Round / game loops"] },
-    { title: "Architecture", items: ["Modular OOP code", "Client–server networking", "Clean, commented code"] },
-    { title: "Security & Performance", items: ["Server-side validation", "Anti-exploit sanity checks", "Optimized for low lag"] },
+    { title: "Languages & Tools", items: ["Luau", "Roblox Studio (5 years)", "Git & GitHub"] },
+    { title: "Game Systems", items: ["Multiplayer matches & bots", "ProfileStore player data", "Progression, ranks & streaks", "Quests, daily rewards, leaderboards"] },
+    { title: "Architecture", items: ["Modular service-based code", "Client–server networking", "Shared config modules", "Unit tests for core logic"] },
+    { title: "Security & Polish", items: ["Server-side request validation", "Secure purchases & rewards", "Mobile & controller support"] },
   ],
 
   games: [
-    { name: "Game Name One",   visits: "500K+ visits", role: "Lead scripter: core gameplay and data saving.", link: "" },
-    { name: "Game Name Two",   visits: "250K+ visits", role: "Combat and ability systems.",                 link: "" },
-    { name: "Game Name Three", visits: "100K+ visits", role: "Shop, inventory and monetization.",            link: "" },
+    { name: "Unreleased Multiplayer Anime Game", visits: "Releasing soon", role: "Built the full game: matches, data, progression, monetization, UI and admin tools. Details kept private until launch.", link: "" },
   ],
 
   rates: [
-    { title: "Small System",  price: "2,000 R$+",  desc: "Doors, tools, simple UI logic, leaderstats." },
-    { title: "Medium System", price: "8,000 R$+",  desc: "Inventory, shop, quests, saving." },
-    { title: "Large System",  price: "Let's talk", desc: "Combat, full game loops, complete games. Per-system, hourly or %." },
+    { title: "Single System",   price: "DM for a quote", desc: "Shops, saving, quests, daily rewards, UI logic, leaderboards." },
+    { title: "Big Systems",     price: "DM for a quote", desc: "Match / round systems, progression, monetization setups." },
+    { title: "Full Game",       price: "Let's talk",     desc: "Complete game scripting from start to finish." },
   ],
-  ratesNote: "I also accept USD (PayPal). 50% upfront for large jobs. Prices depend on scope.",
+  ratesNote: "Prices depend on scope. Message me on Discord with what you need and I'll give you a price.",
 
   contact: [
-    { label: "Discord",   value: "yourdiscord",                    link: "" },
-    { label: "Roblox",    value: "YourRobloxName",                 link: "https://www.roblox.com/users/YOUR-ID/profile" },
-    { label: "GitHub",    value: "YOUR-USERNAME",                  link: "https://github.com/YOUR-USERNAME" },
-    { label: "DevForum",  value: "YourName",                       link: "https://devforum.roblox.com/u/YOUR-USERNAME" },
+    { label: "Discord",   value: "Mikkeltini",            link: "" },
+    { label: "Roblox",    value: "JugoStuff",             link: "https://www.roblox.com/search/users?keyword=JugoStuff" },
+    { label: "GitHub",    value: "JugoStuff-Mikkeltini",  link: "https://github.com/JugoStuff-Mikkeltini" },
   ],
 };
 </script>
@@ -256,7 +271,7 @@ const CONFIG = {
 <section id="work">
   <div class="wrap">
     <h2>Featured Systems</h2>
-    <p class="sub">Systems I've built, with video demos and source code.</p>
+    <p class="sub">Systems from a complete multiplayer game I built. Demo videos coming soon.</p>
     <div class="projects" id="projects"></div>
   </div>
 </section>
