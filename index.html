@@ -191,7 +191,7 @@ const CONFIG = {
       title: "Monetization & Cosmetics",
       description: "Game passes, developer products and bundles, plus a cosmetics catalog with rarity tiers, a prize wheel, exclusive entrances and win effects.",
       tags: ["MarketplaceService", "Cosmetics", "Rarity Tiers"],
-      video: "",
+      video: "videos/shop-wheel.mp4",
       image: "",
       github: "",
       demo: "",
@@ -200,7 +200,7 @@ const CONFIG = {
       title: "Retention Systems",
       description: "Daily rewards, quests, a collection index, global leaderboards and friend boosts that keep players coming back.",
       tags: ["Daily Rewards", "Quests", "Leaderboards"],
-      video: "",
+      video: "videos/quests-rewards.mp4",
       image: "",
       github: "",
       demo: "",
@@ -209,7 +209,7 @@ const CONFIG = {
       title: "Full UI, HUD & Admin Panel",
       description: "Main menu, locker, shop and settings panels, toasts and tutorial, with phone and controller support. Includes a custom admin panel for live moderation.",
       tags: ["UI", "Mobile & Controller", "Admin Tools"],
-      video: "",
+      video: "videos/admin-panel.mp4",
       image: "",
       github: "",
       demo: "",
@@ -271,7 +271,7 @@ const CONFIG = {
 <section id="work">
   <div class="wrap">
     <h2>Featured Systems</h2>
-    <p class="sub">Systems from a complete multiplayer game I built. Demo videos coming soon.</p>
+    <p class="sub">Systems from a complete multiplayer game I built. Recorded in-game; more demos coming soon.</p>
     <div class="projects" id="projects"></div>
   </div>
 </section>
@@ -327,7 +327,8 @@ const CONFIG = {
 
   $("projects").innerHTML = C.projects.map(p => {
     let media = `▶ Demo video coming soon`;
-    if (p.video) media = `<iframe src="${esc(p.video)}" allowfullscreen loading="lazy"></iframe>`;
+    if (p.video && p.video.endsWith(".mp4")) media = `<video src="${esc(p.video)}" autoplay muted loop playsinline controls preload="metadata"></video>`;
+    else if (p.video) media = `<iframe src="${esc(p.video)}" allowfullscreen loading="lazy"></iframe>`;
     else if (p.image) media = `<img src="${esc(p.image)}" alt="${esc(p.title)}">`;
     const links = [
       p.github ? `<a href="${esc(p.github)}" target="_blank">View code →</a>` : "",
