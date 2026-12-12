@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roblox Scripter Portfolio</title>
+<title>JugoStuff | Roblox Scripter</title>
 <style>
   :root {
-    --bg: #0d1117;
-    --panel: #161b22;
-    --panel-2: #1c2330;
-    --border: #2a3240;
-    --text: #e6edf3;
-    --muted: #8b949e;
-    --accent: #4f9cff;
-    --accent-2: #7ee787;
+    --bg: #f7f2ea;
+    --paper: #fffdf9;
+    --ink: #2b2420;
+    --soft: #6f625a;
+    --line: #e6dccf;
+    --accent: #b5562f;
+    --accent-soft: #f1e1d6;
+    --code-bg: #2b2420;
     --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,123 +21,104 @@
   body {
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 17px;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; letter-spacing: -0.01em; }
+  a { color: var(--accent); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
-  /* Nav */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(13,17,23,0.85);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  nav .logo { font-weight: 700; font-size: 18px; color: var(--text); }
-  nav .links a { color: var(--muted); margin-left: 22px; font-size: 15px; }
-  nav .links a:hover { color: var(--text); text-decoration: none; }
+  /* Top bar */
+  header.top { padding: 28px 0; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; }
+  header.top .name { font-family: Georgia, serif; font-size: 20px; color: var(--ink); text-decoration: none; }
+  header.top nav a { color: var(--soft); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  header.top nav a:hover { color: var(--ink); }
 
-  /* Hero */
-  header.hero { padding: 90px 0 60px; }
-  .tag {
-    display: inline-block; font-size: 13px; font-weight: 600;
-    color: var(--accent-2); background: rgba(126,231,135,0.1);
-    border: 1px solid rgba(126,231,135,0.3);
-    padding: 4px 12px; border-radius: 999px; margin-bottom: 20px;
+  /* Intro */
+  .intro { padding: 56px 0 64px; }
+  .intro h1 { font-size: clamp(34px, 5.5vw, 50px); line-height: 1.15; margin-bottom: 22px; }
+  .intro p { color: var(--soft); max-width: 620px; margin-bottom: 14px; }
+  .intro .status { color: var(--ink); font-size: 15px; margin: 26px 0 30px; }
+  .intro .status::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); margin-right: 10px; vertical-align: middle;
   }
-  .hero h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin-bottom: 16px; }
-  .hero h1 span { color: var(--accent); }
-  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 640px; margin-bottom: 30px; }
-  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
-    display: inline-block; padding: 12px 22px; border-radius: 10px;
-    font-weight: 600; font-size: 15px; border: 1px solid var(--border);
-    color: var(--text); background: var(--panel);
+    display: inline-block; padding: 12px 22px; border-radius: 999px; font-size: 15px;
+    text-decoration: none; border: 1px solid var(--ink); color: var(--ink); margin-right: 10px;
+    transition: background .15s, color .15s;
   }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:hover { text-decoration: none; filter: brightness(1.1); }
-
-  /* Stats */
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 50px; }
-  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-  .stat b { display: block; font-size: 28px; color: var(--text); }
-  .stat span { color: var(--muted); font-size: 14px; }
+  .btn.main { background: var(--ink); color: var(--paper); }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .facts { margin-top: 40px; color: var(--soft); font-size: 15px; }
+  .facts span { color: var(--ink); }
 
   /* Sections */
-  section { padding: 60px 0; border-top: 1px solid var(--border); }
-  section h2 { font-size: 30px; margin-bottom: 8px; }
-  section p.sub { color: var(--muted); margin-bottom: 32px; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  section > .wrap > h2 { font-size: 32px; margin-bottom: 8px; }
+  section > .wrap > p.sub { color: var(--soft); margin-bottom: 40px; max-width: 600px; }
 
-  /* Projects */
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-  .card {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: var(--radius); overflow: hidden;
-    display: flex; flex-direction: column;
-    transition: transform .15s, border-color .15s;
+  /* Work */
+  .work-item { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; margin-bottom: 56px; }
+  .work-item:last-child { margin-bottom: 0; }
+  .work-item video, .work-item .placeholder {
+    width: 100%; border-radius: var(--radius); display: block; background: #e9e0d4;
+    box-shadow: 0 1px 2px rgba(43,36,32,.08), 0 8px 24px rgba(43,36,32,.08);
   }
-  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .media {
-    aspect-ratio: 16/9; background: var(--panel-2);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--muted); font-size: 14px; border-bottom: 1px solid var(--border);
+  .work-item .placeholder { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 14px; }
+  .work-item h3 { font-size: 24px; margin-bottom: 10px; }
+  .work-item p { color: var(--soft); font-size: 16px; margin-bottom: 12px; }
+  .work-item .tags { font-size: 14px; color: var(--accent); }
+  .work-item pre {
+    grid-column: 1 / -1; background: var(--code-bg); color: #f3e9dc; border-radius: var(--radius);
+    padding: 20px 22px; overflow-x: auto; tab-size: 4;
+    font: 13.5px/1.6 Consolas, "Cascadia Code", monospace;
   }
-  .media iframe, .media img, .media video { width: 100%; height: 100%; border: 0; object-fit: cover; }
-  .card .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
-  .card h3 { font-size: 19px; margin-bottom: 6px; }
-  .card p { color: var(--muted); font-size: 15px; margin-bottom: 14px; flex: 1; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .chip {
-    font-size: 12px; padding: 3px 10px; border-radius: 999px;
-    background: rgba(79,156,255,0.12); color: var(--accent);
-    border: 1px solid rgba(79,156,255,0.3);
-  }
-  .card .links a { font-size: 14px; font-weight: 600; margin-right: 16px; }
-  pre.code {
-    background: #0b0f14; border: 1px solid var(--border); border-radius: 8px;
-    padding: 12px; margin-bottom: 14px; overflow-x: auto; tab-size: 2;
-    font: 12px/1.5 Consolas, "Cascadia Code", monospace; color: #c9d1d9;
-  }
+  .work-item .code-label { grid-column: 1 / -1; font-size: 14px; color: var(--soft); margin-bottom: -20px; }
 
-  /* Skills */
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-  .skill { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-  .skill h4 { font-size: 16px; margin-bottom: 8px; }
-  .skill ul { list-style: none; color: var(--muted); font-size: 14px; }
-  .skill li::before { content: "▸ "; color: var(--accent); }
+  /* How I work */
+  .steps { list-style: none; counter-reset: step; display: grid; gap: 22px; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+  .steps li::before {
+    content: counter(step); width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-family: Georgia, serif;
+    display: flex; align-items: center; justify-content: center; font-size: 17px;
+  }
+  .steps b { display: block; font-weight: 600; }
+  .steps span { color: var(--soft); font-size: 16px; }
 
-  /* Games */
-  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-  .game { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-  .game h4 { font-size: 17px; }
-  .game .visits { color: var(--accent-2); font-weight: 600; font-size: 14px; margin: 4px 0 8px; }
-  .game p { color: var(--muted); font-size: 14px; }
-
-  /* Rates */
-  .rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-  .rate { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-  .rate h4 { color: var(--muted); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
-  .rate b { display: block; font-size: 26px; margin: 6px 0; }
-  .rate p { color: var(--muted); font-size: 14px; }
-  .note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+  /* Skills + rates as simple columns */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .cols h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .cols ul { list-style: none; color: var(--soft); font-size: 16px; }
+  .cols li { padding: 3px 0; }
+  .rate { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .rate h4 { margin-bottom: 4px; }
+  .rate .price { font-family: Georgia, serif; font-size: 22px; margin-bottom: 6px; }
+  .rate p { color: var(--soft); font-size: 15px; }
+  .note { color: var(--soft); font-size: 15px; margin-top: 24px; }
 
   /* Contact */
-  .contact { display: flex; flex-wrap: wrap; gap: 14px; }
-  .contact .c {
-    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 16px 22px; min-width: 210px;
+  .contact-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+    padding: 36px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center;
   }
-  .contact .c span { display: block; color: var(--muted); font-size: 13px; }
-  .contact .c b { font-size: 16px; }
+  .contact-card h2 { font-size: 30px; margin-bottom: 10px; }
+  .contact-card p { color: var(--soft); }
+  .contact-list { list-style: none; }
+  .contact-list li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; font-size: 16px; }
+  .contact-list li:last-child { border-bottom: 0; }
+  .contact-list .label { color: var(--soft); }
 
-  footer { border-top: 1px solid var(--border); padding: 30px 0; color: var(--muted); font-size: 14px; text-align: center; }
+  footer { padding: 40px 0 56px; color: var(--soft); font-size: 14px; }
 
-  @media (max-width: 640px) {
-    nav .links { display: none; }
-    header.hero { padding: 60px 0 40px; }
+  @media (max-width: 720px) {
+    header.top nav { display: none; }
+    .work-item, .contact-card { grid-template-columns: 1fr; }
+    .work-item .code-label { margin-bottom: -16px; }
+    .contact-card { padding: 26px; }
   }
 </style>
 </head>
@@ -145,67 +126,49 @@
 
 <!-- =====================================================================
      EDIT YOUR INFO HERE: everything on the page comes from this CONFIG.
-     You don't need to touch anything else in this file.
      ===================================================================== -->
 <script>
 const CONFIG = {
-  name: "JugoStuff",                      // your alias / username
-  role: "Roblox Scripter",
-  available: true,                        // shows the "Open for commissions" badge
-  tagline: "I build complete, secure multiplayer game systems in Luau: tables and matches, player data, quests, reactions and lucky wheels. I've built a full multiplayer game.",
-  experienceYears: "2–3",
-
-  stats: [
-    { value: "2–3 yrs", label: "Scripting in Luau" },
-    { value: "5 yrs",   label: "Building in Roblox Studio" },
-    { value: "1",       label: "Complete multiplayer game built" },
-    { value: "30+",     label: "Server modules in that game" },
+  name: "JugoStuff",
+  available: true,
+  statusText: "Taking new commissions",
+  intro: [
+    "I've been building in Roblox Studio for about five years and scripting in Luau for the last two to three.",
+    "Most of my work is the stuff players never think about but always notice when it breaks: saving their progress, getting them into a match, making rewards feel fair. I care about it working properly, not just looking finished.",
   ],
+  facts: "2–3 years scripting · 5 years in Studio · 1 complete multiplayer game built",
 
-  // Your best 3–6 systems. video: a YouTube EMBED link (https://www.youtube.com/embed/VIDEO_ID)
-  // or leave "" to show a placeholder. image: optional screenshot/GIF path instead of video.
   projects: [
     {
       title: "Lucky Wheel & Cosmetics Shop",
-      description: "Lucky wheel with weighted odds, a lucky meter and server-rolled prizes, plus a cosmetics shop with chairs, frames, animations and titles. I made both the UI and the scripting.",
-      tags: ["UI Design", "Weighted Odds", "Cosmetics"],
+      description: "A lucky wheel with weighted odds and a lucky meter, with the prize rolled on the server. Next to it, a cosmetics shop for chairs, frames, animations and titles. I designed the UI for both and scripted them.",
+      tags: "UI design · weighted odds · cosmetics",
       video: "videos/wheel-cosmetics.mp4",
-      image: "",
-      github: "",
-      demo: "",
     },
     {
-      title: "Reactions System",
-      description: "Players pick a reaction from a picker and it pops up above their head for everyone nearby. The server enforces the cooldown and checks game-pass reactions.",
-      tags: ["RemoteEvents", "Cooldowns", "Game Pass Checks"],
+      title: "Reactions",
+      description: "Players open a picker and send a reaction that pops up above their head. The server handles the cooldown and checks game-pass reactions, so nobody can spam or unlock them for free.",
+      tags: "RemoteEvents · cooldowns · game pass checks",
       video: "videos/reactions.mp4",
-      image: "",
-      github: "",
-      demo: "",
     },
     {
-      title: "Table & Match System",
-      description: "Players walk up to a table and sit with a prompt. The server checks the seat, puts the table into a waiting state and offers Play vs AI. A bot fills the empty seat and the match starts with a cutscene.",
-      tags: ["Server Validation", "State Machine", "AI Opponent"],
+      title: "Tables & Matches",
+      description: "Players walk up to a table and sit down. The server checks the seat, puts the table into a waiting state and offers a match against an AI. A bot takes the empty seat and the match starts with a short cutscene.",
+      tags: "server validation · state machine · AI opponent",
       video: "videos/table-vs-ai.mp4",
-      image: "",
-      github: "",
-      demo: "",
     },
     {
-      title: "Quest System",
-      description: "Daily quests with progress tracking, claimable rewards and a daily reset timer. Progress is tracked on the server and saved with the player's data.",
-      tags: ["Daily Reset", "Progress Tracking", "Rewards"],
+      title: "Daily Quests",
+      description: "Quests with progress bars, rewards to claim and a daily reset. Progress is tracked on the server and saved with the player's data.",
+      tags: "daily reset · progress tracking · rewards",
       video: "videos/quests.mp4",
-      image: "",
-      github: "",
-      demo: "",
     },
     {
-      title: "Player Data & Progression",
-      description: "ProfileStore-based saving with session locking, autosave every 60 s and a save on shutdown. Every change goes through one Update function. Demo: cash changes, then the player rejoins and the data loads back.",
-      tags: ["ProfileStore", "Session Locking", "Autosave"],
+      title: "Player Data",
+      description: "Saving built on ProfileStore, with session locking, an autosave every 60 seconds and a save on shutdown. In the clip the cash changes, the player rejoins, and it loads back exactly as it was.",
+      tags: "ProfileStore · session locking · autosave",
       video: "videos/data-save.mp4",
+      codeLabel: "Every change to a player's data goes through this one function:",
       code: `-- The ONLY way to change a profile. Returns true if the change was committed.
 function ProfileService.Update(player: Player, mutator): boolean
 	local entry = entries[player]
@@ -224,160 +187,152 @@ function ProfileService.Update(player: Player, mutator): boolean
 	changedEvent:Fire(player, copy)
 	return true
 end`,
-      image: "",
-      github: "",
-      demo: "",
     },
   ],
 
-  skills: [
-    { title: "Languages & Tools", items: ["Luau", "Roblox Studio (5 years)", "Git & GitHub"] },
-    { title: "Game Systems", items: ["Tables, matches & AI opponents", "ProfileStore player data", "Quests & progression", "Reactions & lucky wheel"] },
-    { title: "Architecture", items: ["Modular service-based code", "Client–server networking", "Shared config modules"] },
-    { title: "Security & UI", items: ["Server-side request validation", "Secure purchases & rewards", "Wheel & cosmetics shop UI"] },
+  // "How working with me goes". Change these to match how you actually work.
+  steps: [
+    { title: "Tell me what you need", text: "Message me on Discord with the system or game you have in mind. Rough ideas are fine." },
+    { title: "You get a clear price", text: "I'll tell you what I'll build, the price and roughly how long it takes, before anything starts." },
+    { title: "You see progress", text: "I send clips while I work so you always know where things are." },
+    { title: "You test it first", text: "You try it in your game and I fix anything that's off before we call it done." },
   ],
 
-  games: [
-    { name: "Unreleased Multiplayer Anime Game", visits: "Releasing soon", role: "Scripted the tables and matches, player data, quests, reactions and the lucky wheel. Made the wheel and cosmetics shop UI. Details kept private until launch.", link: "" },
+  skills: [
+    { title: "Game systems", items: ["Tables, matches & AI opponents", "Player data with ProfileStore", "Quests & progression", "Reactions & lucky wheels"] },
+    { title: "How I build", items: ["Modular, service-based code", "Client–server networking", "Shared config modules"] },
+    { title: "Keeping it safe", items: ["Server-side checks on requests", "Secure purchases & rewards"] },
   ],
 
   rates: [
-    { title: "Single System",   price: "DM for a quote", desc: "Shops, saving, quests, daily rewards, UI logic, leaderboards." },
-    { title: "Big Systems",     price: "DM for a quote", desc: "Match / round systems, progression, monetization setups." },
-    { title: "Full Game",       price: "Let's talk",     desc: "Complete game scripting from start to finish." },
+    { title: "A single system", price: "Ask for a quote", desc: "Shops, saving, quests, daily rewards, leaderboards." },
+    { title: "Bigger systems", price: "Ask for a quote", desc: "Matches and rounds, progression, monetization." },
+    { title: "A full game", price: "Let's talk", desc: "Scripting a whole game from start to finish." },
   ],
-  ratesNote: "Prices depend on scope. Message me on Discord with what you need and I'll give you a price.",
+  ratesNote: "Every project is different, so I price each one after hearing what you need.",
 
   contact: [
-    { label: "Discord",   value: "jugostuff (Mikkel)",    link: "" },
-    { label: "Roblox",    value: "JugoStuff",             link: "https://www.roblox.com/search/users?keyword=JugoStuff" },
-    { label: "GitHub",    value: "JugoStuff-Mikkeltini",  link: "https://github.com/JugoStuff-Mikkeltini" },
+    { label: "Discord", value: "jugostuff (Mikkel)", link: "" },
+    { label: "Roblox",  value: "JugoStuff", link: "https://www.roblox.com/search/users?keyword=JugoStuff" },
+    { label: "GitHub",  value: "JugoStuff-Mikkeltini", link: "https://github.com/JugoStuff-Mikkeltini" },
   ],
 };
 </script>
 
-<nav>
+<header class="top">
   <div class="wrap">
-    <a class="logo" href="#" id="nav-name"></a>
-    <div class="links">
+    <a class="name" href="#">JugoStuff</a>
+    <nav>
       <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#games">Games</a>
+      <a href="#process">How I work</a>
       <a href="#rates">Rates</a>
       <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="tag" id="avail">● Open for commissions</div>
-    <h1 id="hero-title"></h1>
-    <p class="lead" id="tagline"></p>
-    <div class="btns">
-      <a class="btn primary" href="#work">See my work</a>
-      <a class="btn" href="#contact">Hire me</a>
-    </div>
-    <div class="stats" id="stats"></div>
+    </nav>
   </div>
 </header>
 
+<div class="intro">
+  <div class="wrap">
+    <h1>Hi, I'm JugoStuff.<br>I script Roblox games.</h1>
+    <div id="intro-text"></div>
+    <p class="status" id="status"></p>
+    <a class="btn main" href="#contact">Get in touch</a>
+    <a class="btn" href="#work">See my work</a>
+    <p class="facts" id="facts"></p>
+  </div>
+</div>
+
 <section id="work">
   <div class="wrap">
-    <h2>Featured Systems</h2>
-    <p class="sub">Systems from a complete multiplayer game I built, recorded in-game.</p>
-    <div class="projects" id="projects"></div>
+    <h2>Things I've built</h2>
+    <p class="sub">All from one multiplayer game I made, recorded in-game. The game isn't out yet, so I'm keeping its name and idea private for now.</p>
+    <div id="projects"></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>How working with me goes</h2>
+    <p class="sub">No surprises. You'll know the price and what you're getting before I start.</p>
+    <ol class="steps" id="steps"></ol>
   </div>
 </section>
 
 <section id="skills">
   <div class="wrap">
-    <h2>Skills</h2>
-    <p class="sub">What I can build for you.</p>
-    <div class="skills" id="skills-list"></div>
-  </div>
-</section>
-
-<section id="games">
-  <div class="wrap">
-    <h2>Games I've Worked On</h2>
-    <p class="sub">Projects I've scripted for.</p>
-    <div class="games" id="games-list"></div>
+    <h2>What I can help with</h2>
+    <p class="sub">The kinds of systems I'm comfortable building.</p>
+    <div class="cols" id="skills-list"></div>
   </div>
 </section>
 
 <section id="rates">
   <div class="wrap">
     <h2>Rates</h2>
-    <p class="sub">Starting prices. Message me for a quote.</p>
-    <div class="rates" id="rates-list"></div>
+    <p class="sub">Depends on the size of the job.</p>
+    <div class="cols" id="rates-list"></div>
     <p class="note" id="rates-note"></p>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap">
-    <h2>Contact</h2>
-    <p class="sub">The fastest way to reach me is Discord.</p>
-    <div class="contact" id="contact-list"></div>
+    <div class="contact-card">
+      <div>
+        <h2>Let's talk about your game</h2>
+        <p>Discord is the easiest way to reach me. Tell me a bit about what you're making and I'll get back to you.</p>
+      </div>
+      <ul class="contact-list" id="contact-list"></ul>
+    </div>
   </div>
 </section>
 
-<footer id="footer"></footer>
+<footer>
+  <div class="wrap" id="footer"></div>
+</footer>
 
 <script>
   const C = CONFIG;
   const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
   const $ = id => document.getElementById(id);
 
-  document.title = `${C.name} | ${C.role}`;
-  $("nav-name").textContent = C.name;
-  $("hero-title").innerHTML = `Hi, I'm <span>${esc(C.name)}</span>.<br>${esc(C.role)}.`;
-  $("tagline").textContent = C.tagline;
-  if (!C.available) $("avail").style.display = "none";
-
-  $("stats").innerHTML = C.stats.map(s =>
-    `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+  $("intro-text").innerHTML = C.intro.map(p => `<p>${esc(p)}</p>`).join("");
+  if (C.available) $("status").textContent = C.statusText; else $("status").remove();
+  $("facts").textContent = C.facts;
 
   $("projects").innerHTML = C.projects.map(p => {
-    let media = `▶ Demo video coming soon`;
-    if (p.video && p.video.endsWith(".mp4")) media = `<video src="${esc(p.video)}" autoplay muted loop playsinline controls preload="metadata"></video>`;
-    else if (p.video) media = `<iframe src="${esc(p.video)}" allowfullscreen loading="lazy"></iframe>`;
-    else if (p.image) media = `<img src="${esc(p.image)}" alt="${esc(p.title)}">`;
-    const links = [
-      p.github ? `<a href="${esc(p.github)}" target="_blank">View code →</a>` : "",
-      p.demo ? `<a href="${esc(p.demo)}" target="_blank">Try it →</a>` : "",
-    ].join("");
-    return `<div class="card">
-      <div class="media">${media}</div>
-      <div class="body">
+    const media = p.video
+      ? `<video src="${esc(p.video)}" autoplay muted loop playsinline controls preload="metadata"></video>`
+      : `<div class="placeholder">Video coming soon</div>`;
+    const code = p.code
+      ? `<p class="code-label">${esc(p.codeLabel || "")}</p><pre><code>${esc(p.code)}</code></pre>`
+      : "";
+    return `<div class="work-item">
+      ${media}
+      <div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.description)}</p>
-        <div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-        ${p.code ? `<pre class="code"><code>${esc(p.code)}</code></pre>` : ""}
-        <div class="links">${links}</div>
+        <div class="tags">${esc(p.tags)}</div>
       </div>
+      ${code}
     </div>`;
   }).join("");
 
-  $("skills-list").innerHTML = C.skills.map(s =>
-    `<div class="skill"><h4>${esc(s.title)}</h4><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+  $("steps").innerHTML = C.steps.map(s => `<li><div><b>${esc(s.title)}</b><span>${esc(s.text)}</span></div></li>`).join("");
 
-  $("games-list").innerHTML = C.games.map(g => {
-    const name = g.link ? `<a href="${esc(g.link)}" target="_blank">${esc(g.name)}</a>` : esc(g.name);
-    return `<div class="game"><h4>${name}</h4><div class="visits">${esc(g.visits)}</div><p>${esc(g.role)}</p></div>`;
-  }).join("");
+  $("skills-list").innerHTML = C.skills.map(s =>
+    `<div><h4>${esc(s.title)}</h4><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
 
   $("rates-list").innerHTML = C.rates.map(r =>
-    `<div class="rate"><h4>${esc(r.title)}</h4><b>${esc(r.price)}</b><p>${esc(r.desc)}</p></div>`).join("");
+    `<div class="rate"><h4>${esc(r.title)}</h4><div class="price">${esc(r.price)}</div><p>${esc(r.desc)}</p></div>`).join("");
   $("rates-note").textContent = C.ratesNote;
 
   $("contact-list").innerHTML = C.contact.map(c => {
-    const val = c.link ? `<a href="${esc(c.link)}" target="_blank">${esc(c.value)}</a>` : esc(c.value);
-    return `<div class="c"><span>${esc(c.label)}</span><b>${val}</b></div>`;
+    const val = c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.value)}</a>` : esc(c.value);
+    return `<li><span class="label">${esc(c.label)}</span><span>${val}</span></li>`;
   }).join("");
 
-  $("footer").textContent = `© ${new Date().getFullYear()} ${C.name} · ${C.role}`;
+  $("footer").textContent = `© ${new Date().getFullYear()} JugoStuff`;
 </script>
 </body>
 </html>
