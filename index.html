@@ -5,121 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JugoStuff | Roblox Scripter</title>
 <style>
-  :root {
-    --bg: #f7f2ea;
-    --paper: #fffdf9;
-    --ink: #2b2420;
-    --soft: #6f625a;
-    --line: #e6dccf;
-    --accent: #b5562f;
-    --accent-soft: #f1e1d6;
-    --code-bg: #2b2420;
-    --radius: 14px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body {
+    margin: 0;
+    background: #fbfaf8;
+    color: #222;
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.65;
     font-size: 17px;
+    line-height: 1.6;
   }
-  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; letter-spacing: -0.01em; }
-  a { color: var(--accent); }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  main { max-width: 700px; margin: 0 auto; padding: 48px 20px 64px; }
+  a { color: #a04a24; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 56px 0 12px; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p { margin: 0 0 14px; }
+  .muted { color: #6b6661; }
+  .small { font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #e5e1dc; margin: 48px 0 0; }
 
-  /* Top bar */
-  header.top { padding: 28px 0; }
-  header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; }
-  header.top .name { font-family: Georgia, serif; font-size: 20px; color: var(--ink); text-decoration: none; }
-  header.top nav a { color: var(--soft); text-decoration: none; margin-left: 22px; font-size: 15px; }
-  header.top nav a:hover { color: var(--ink); }
-
-  /* Intro */
-  .intro { padding: 56px 0 64px; }
-  .intro h1 { font-size: clamp(34px, 5.5vw, 50px); line-height: 1.15; margin-bottom: 22px; }
-  .intro p { color: var(--soft); max-width: 620px; margin-bottom: 14px; }
-  .intro .status { color: var(--ink); font-size: 15px; margin: 26px 0 30px; }
-  .intro .status::before {
-    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--accent); margin-right: 10px; vertical-align: middle;
+  .project { margin-top: 36px; }
+  .project video {
+    width: 100%; display: block; border-radius: 6px; background: #e8e4df; margin-bottom: 12px;
   }
-  .btn {
-    display: inline-block; padding: 12px 22px; border-radius: 999px; font-size: 15px;
-    text-decoration: none; border: 1px solid var(--ink); color: var(--ink); margin-right: 10px;
-    transition: background .15s, color .15s;
+  pre {
+    background: #f1eeea; border: 1px solid #e5e1dc; border-radius: 6px;
+    padding: 14px 16px; overflow-x: auto; tab-size: 4;
+    font: 13.5px/1.55 Consolas, "Cascadia Code", monospace; margin: 8px 0 0;
   }
-  .btn.main { background: var(--ink); color: var(--paper); }
-  .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .facts { margin-top: 40px; color: var(--soft); font-size: 15px; }
-  .facts span { color: var(--ink); }
-
-  /* Sections */
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  section > .wrap > h2 { font-size: 32px; margin-bottom: 8px; }
-  section > .wrap > p.sub { color: var(--soft); margin-bottom: 40px; max-width: 600px; }
-
-  /* Work */
-  .work-item { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; margin-bottom: 56px; }
-  .work-item:last-child { margin-bottom: 0; }
-  .work-item video, .work-item .placeholder {
-    width: 100%; border-radius: var(--radius); display: block; background: #e9e0d4;
-    box-shadow: 0 1px 2px rgba(43,36,32,.08), 0 8px 24px rgba(43,36,32,.08);
-  }
-  .work-item .placeholder { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 14px; }
-  .work-item h3 { font-size: 24px; margin-bottom: 10px; }
-  .work-item p { color: var(--soft); font-size: 16px; margin-bottom: 12px; }
-  .work-item .tags { font-size: 14px; color: var(--accent); }
-  .work-item pre {
-    grid-column: 1 / -1; background: var(--code-bg); color: #f3e9dc; border-radius: var(--radius);
-    padding: 20px 22px; overflow-x: auto; tab-size: 4;
-    font: 13.5px/1.6 Consolas, "Cascadia Code", monospace;
-  }
-  .work-item .code-label { grid-column: 1 / -1; font-size: 14px; color: var(--soft); margin-bottom: -20px; }
-
-  /* How I work */
-  .steps { list-style: none; counter-reset: step; display: grid; gap: 22px; }
-  .steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
-  .steps li::before {
-    content: counter(step); width: 36px; height: 36px; border-radius: 50%;
-    background: var(--accent-soft); color: var(--accent); font-family: Georgia, serif;
-    display: flex; align-items: center; justify-content: center; font-size: 17px;
-  }
-  .steps b { display: block; font-weight: 600; }
-  .steps span { color: var(--soft); font-size: 16px; }
-
-  /* Skills + rates as simple columns */
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
-  .cols h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-  .cols ul { list-style: none; color: var(--soft); font-size: 16px; }
-  .cols li { padding: 3px 0; }
-  .rate { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .rate h4 { margin-bottom: 4px; }
-  .rate .price { font-family: Georgia, serif; font-size: 22px; margin-bottom: 6px; }
-  .rate p { color: var(--soft); font-size: 15px; }
-  .note { color: var(--soft); font-size: 15px; margin-top: 24px; }
-
-  /* Contact */
-  .contact-card {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
-    padding: 36px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center;
-  }
-  .contact-card h2 { font-size: 30px; margin-bottom: 10px; }
-  .contact-card p { color: var(--soft); }
-  .contact-list { list-style: none; }
-  .contact-list li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; font-size: 16px; }
-  .contact-list li:last-child { border-bottom: 0; }
-  .contact-list .label { color: var(--soft); }
-
-  footer { padding: 40px 0 56px; color: var(--soft); font-size: 14px; }
-
-  @media (max-width: 720px) {
-    header.top nav { display: none; }
-    .work-item, .contact-card { grid-template-columns: 1fr; }
-    .work-item .code-label { margin-bottom: -16px; }
-    .contact-card { padding: 26px; }
-  }
+  ul { padding-left: 20px; margin: 0 0 14px; }
+  li { margin: 2px 0; }
+  footer { margin-top: 56px; font-size: 14px; color: #8a847e; }
 </style>
 </head>
 <body>
@@ -130,45 +45,38 @@
 <script>
 const CONFIG = {
   name: "JugoStuff",
-  available: true,
-  statusText: "Taking new commissions",
+  role: "Roblox scripter. Open for commissions.",
   intro: [
-    "I've been building in Roblox Studio for about five years and scripting in Luau for the last two to three.",
-    "Most of my work is the stuff players never think about but always notice when it breaks: saving their progress, getting them into a match, making rewards feel fair. I care about it working properly, not just looking finished.",
+    "Quick bit of honesty before you scroll: yes, that's 5 years in Studio and exactly one finished game to show for it. And it isn't even out yet.",
+    "I never planned on doing commissions. I wanted to make my own games, and I did, they just never really took off. I don't think the games were the problem, though. Nobody found them. Turns out I'm a lot better at scripting than I am at getting people to click Play.",
+    "So that's the deal: if you know even a little more about marketing than I do (it's a low bar), you bring the game idea and the players, and I'll script the rest.",
   ],
-  facts: "2–3 years scripting · 5 years in Studio · 1 complete multiplayer game built",
 
   projects: [
     {
-      title: "Lucky Wheel & Cosmetics Shop",
-      description: "A lucky wheel with weighted odds and a lucky meter, with the prize rolled on the server. Next to it, a cosmetics shop for chairs, frames, animations and titles. I designed the UI for both and scripted them.",
-      tags: "UI design · weighted odds · cosmetics",
+      title: "Lucky wheel and cosmetics shop",
+      description: "Weighted odds, a lucky meter, and the prize is rolled on the server so it can't be faked. The shop has chairs, frames, animations and titles. I made the UI for both of these too.",
       video: "videos/wheel-cosmetics.mp4",
     },
     {
       title: "Reactions",
-      description: "Players open a picker and send a reaction that pops up above their head. The server handles the cooldown and checks game-pass reactions, so nobody can spam or unlock them for free.",
-      tags: "RemoteEvents · cooldowns · game pass checks",
+      description: "Pick a reaction and it shows above your head for everyone. Cooldown and game-pass checks happen on the server.",
       video: "videos/reactions.mp4",
     },
     {
-      title: "Tables & Matches",
-      description: "Players walk up to a table and sit down. The server checks the seat, puts the table into a waiting state and offers a match against an AI. A bot takes the empty seat and the match starts with a short cutscene.",
-      tags: "server validation · state machine · AI opponent",
+      title: "Tables and matches",
+      description: "Walk up, sit down, press Play vs AI. The server checks the seat, a bot fills the empty one and the match starts. The clip stops there because the rest would give away the game.",
       video: "videos/table-vs-ai.mp4",
     },
     {
-      title: "Daily Quests",
-      description: "Quests with progress bars, rewards to claim and a daily reset. Progress is tracked on the server and saved with the player's data.",
-      tags: "daily reset · progress tracking · rewards",
+      title: "Daily quests",
+      description: "Progress tracked on the server, rewards to claim, resets every day.",
       video: "videos/quests.mp4",
     },
     {
-      title: "Player Data",
-      description: "Saving built on ProfileStore, with session locking, an autosave every 60 seconds and a save on shutdown. In the clip the cash changes, the player rejoins, and it loads back exactly as it was.",
-      tags: "ProfileStore · session locking · autosave",
+      title: "Player data",
+      description: "Built on ProfileStore with session locking, autosave and a save on shutdown. In the clip the cash goes up, I rejoin, and it's still there. Every change goes through this one function:",
       video: "videos/data-save.mp4",
-      codeLabel: "Every change to a player's data goes through this one function:",
       code: `-- The ONLY way to change a profile. Returns true if the change was committed.
 function ProfileService.Update(player: Player, mutator): boolean
 	local entry = entries[player]
@@ -190,26 +98,15 @@ end`,
     },
   ],
 
-  // "How working with me goes". Change these to match how you actually work.
-  steps: [
-    { title: "Tell me what you need", text: "Message me on Discord with the system or game you have in mind. Rough ideas are fine." },
-    { title: "You get a clear price", text: "I'll tell you what I'll build, the price and roughly how long it takes, before anything starts." },
-    { title: "You see progress", text: "I send clips while I work so you always know where things are." },
-    { title: "You test it first", text: "You try it in your game and I fix anything that's off before we call it done." },
+  canDo: [
+    "Matches, rounds and AI opponents",
+    "Saving player data (ProfileStore)",
+    "Quests, daily rewards, progression",
+    "Shops, wheels, cosmetics",
+    "Server-side checks so exploiters can't cheat purchases or rewards",
   ],
 
-  skills: [
-    { title: "Game systems", items: ["Tables, matches & AI opponents", "Player data with ProfileStore", "Quests & progression", "Reactions & lucky wheels"] },
-    { title: "How I build", items: ["Modular, service-based code", "Client–server networking", "Shared config modules"] },
-    { title: "Keeping it safe", items: ["Server-side checks on requests", "Secure purchases & rewards"] },
-  ],
-
-  rates: [
-    { title: "A single system", price: "Ask for a quote", desc: "Shops, saving, quests, daily rewards, leaderboards." },
-    { title: "Bigger systems", price: "Ask for a quote", desc: "Matches and rounds, progression, monetization." },
-    { title: "A full game", price: "Let's talk", desc: "Scripting a whole game from start to finish." },
-  ],
-  ratesNote: "Every project is different, so I price each one after hearing what you need.",
+  working: "Message me what you need. I'll tell you what I'll build and the price before I start, send you clips while I'm working, and fix anything that's off once you've tested it. Price depends on the size of the job, so just ask.",
 
   contact: [
     { label: "Discord", value: "jugostuff (Mikkel)", link: "" },
@@ -219,118 +116,52 @@ end`,
 };
 </script>
 
-<header class="top">
-  <div class="wrap">
-    <a class="name" href="#">JugoStuff</a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#process">How I work</a>
-      <a href="#rates">Rates</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<main>
+  <h1 id="name"></h1>
+  <p class="muted" id="role"></p>
+  <div id="intro" style="margin-top:24px"></div>
+  <p class="small"><a href="#contact">Contact me</a> · <a href="#work">See what I've built</a></p>
 
-<div class="intro">
-  <div class="wrap">
-    <h1>Hi, I'm JugoStuff.<br>I script Roblox games.</h1>
-    <div id="intro-text"></div>
-    <p class="status" id="status"></p>
-    <a class="btn main" href="#contact">Get in touch</a>
-    <a class="btn" href="#work">See my work</a>
-    <p class="facts" id="facts"></p>
-  </div>
-</div>
+  <hr>
+  <h2 id="work">What I've built</h2>
+  <p class="muted small">All from that one unreleased game, recorded in-game. Name and idea stay secret until it's out.</p>
+  <div id="projects"></div>
 
-<section id="work">
-  <div class="wrap">
-    <h2>Things I've built</h2>
-    <p class="sub">All from one multiplayer game I made, recorded in-game. The game isn't out yet, so I'm keeping its name and idea private for now.</p>
-    <div id="projects"></div>
-  </div>
-</section>
+  <h2>What I can script for you</h2>
+  <ul id="cando"></ul>
 
-<section id="process">
-  <div class="wrap">
-    <h2>How working with me goes</h2>
-    <p class="sub">No surprises. You'll know the price and what you're getting before I start.</p>
-    <ol class="steps" id="steps"></ol>
-  </div>
-</section>
+  <h2>How it works</h2>
+  <p id="working"></p>
 
-<section id="skills">
-  <div class="wrap">
-    <h2>What I can help with</h2>
-    <p class="sub">The kinds of systems I'm comfortable building.</p>
-    <div class="cols" id="skills-list"></div>
-  </div>
-</section>
+  <h2 id="contact">Contact</h2>
+  <p>Discord is the fastest way to reach me.</p>
+  <ul id="contact-list"></ul>
 
-<section id="rates">
-  <div class="wrap">
-    <h2>Rates</h2>
-    <p class="sub">Depends on the size of the job.</p>
-    <div class="cols" id="rates-list"></div>
-    <p class="note" id="rates-note"></p>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-card">
-      <div>
-        <h2>Let's talk about your game</h2>
-        <p>Discord is the easiest way to reach me. Tell me a bit about what you're making and I'll get back to you.</p>
-      </div>
-      <ul class="contact-list" id="contact-list"></ul>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap" id="footer"></div>
-</footer>
+  <footer id="footer"></footer>
+</main>
 
 <script>
   const C = CONFIG;
   const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
   const $ = id => document.getElementById(id);
 
-  $("intro-text").innerHTML = C.intro.map(p => `<p>${esc(p)}</p>`).join("");
-  if (C.available) $("status").textContent = C.statusText; else $("status").remove();
-  $("facts").textContent = C.facts;
+  $("name").textContent = C.name;
+  $("role").textContent = C.role;
+  $("intro").innerHTML = C.intro.map(p => `<p>${esc(p)}</p>`).join("");
 
-  $("projects").innerHTML = C.projects.map(p => {
-    const media = p.video
-      ? `<video src="${esc(p.video)}" autoplay muted loop playsinline controls preload="metadata"></video>`
-      : `<div class="placeholder">Video coming soon</div>`;
-    const code = p.code
-      ? `<p class="code-label">${esc(p.codeLabel || "")}</p><pre><code>${esc(p.code)}</code></pre>`
-      : "";
-    return `<div class="work-item">
-      ${media}
-      <div>
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.description)}</p>
-        <div class="tags">${esc(p.tags)}</div>
-      </div>
-      ${code}
-    </div>`;
-  }).join("");
+  $("projects").innerHTML = C.projects.map(p => `
+    <div class="project">
+      ${p.video ? `<video src="${esc(p.video)}" autoplay muted loop playsinline controls preload="metadata"></video>` : ""}
+      <h3>${esc(p.title)}</h3>
+      <p class="muted">${esc(p.description)}</p>
+      ${p.code ? `<pre><code>${esc(p.code)}</code></pre>` : ""}
+    </div>`).join("");
 
-  $("steps").innerHTML = C.steps.map(s => `<li><div><b>${esc(s.title)}</b><span>${esc(s.text)}</span></div></li>`).join("");
+  $("cando").innerHTML = C.canDo.map(i => `<li>${esc(i)}</li>`).join("");
+  $("working").textContent = C.working;
 
-  $("skills-list").innerHTML = C.skills.map(s =>
-    `<div><h4>${esc(s.title)}</h4><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
-
-  $("rates-list").innerHTML = C.rates.map(r =>
-    `<div class="rate"><h4>${esc(r.title)}</h4><div class="price">${esc(r.price)}</div><p>${esc(r.desc)}</p></div>`).join("");
-  $("rates-note").textContent = C.ratesNote;
-
-  $("contact-list").innerHTML = C.contact.map(c => {
-    const val = c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.value)}</a>` : esc(c.value);
-    return `<li><span class="label">${esc(c.label)}</span><span>${val}</span></li>`;
-  }).join("");
+  $("contact-list").innerHTML = C.contact.map(c =>
+    `<li>${esc(c.label)}: ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.value)}</a>` : `<b>${esc(c.value)}</b>`}</li>`).join("");
 
   $("footer").textContent = `© ${new Date().getFullYear()} JugoStuff`;
 </script>
